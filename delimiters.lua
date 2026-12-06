@@ -19,10 +19,7 @@ return {
   ),
 
   s({ trig = "lr", dscr = "Math parentheses" },
-    fmta(
-      "\\left( <> \\right)",
-      { i(1) }
-    ),
+    fmta("\\left( <> \\right)", { i(1) }),
     { condition = tex_utils.in_mathzone }
   ),
 

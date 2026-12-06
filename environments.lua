@@ -4,12 +4,12 @@ local tex_utils = require("tex_utils")
 return {
   s({ trig = "env", dscr = "LaTeX environment" },
     fmta([[
-\begin{<>}
-<>
-\end{<>}
+\begin{<name>}
+<body>
+\end{<name>}
       ]],
-
-      { i(1), i(2), rep(1) }
+      { name = i(1), body = i(2) },
+      { repeat_duplicates = true }
     ),
     { condition = line_begin }
   ),
@@ -23,15 +23,19 @@ return {
 
   s({ trig = "fig", dscr = "LaTeX Figure environment" },
     fmta([[
-\begin{figure}[<>]
+\begin{figure}[<placement>]
 \centering
-\includegraphics[width=0.8\textwidth]{<>}
-\caption{<>}
-\label{fig:<>}
+\includegraphics[width=0.8\textwidth]{<file>}
+\caption{<caption>}
+\label{fig:<label>}
 \end{figure}
       ]],
-
-      { i(1, "htpb"), i(2), i(3), i(4) }
+      {
+        placement = i(1, "htpb"),
+        file = i(2),
+        caption = i(3),
+        label = i(4)
+      }
     )
   ),
 
