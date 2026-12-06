@@ -21,4 +21,14 @@ return {
     fmta("\\mathcal{<>}", { i(1) }),
     { condition = tex_utils.in_mathzone }
   ),
+
+  s({ trig = "mfrak" },
+    fmta("\\mathfrak{<>}", { i(1) }),
+    { condition = tex_utils.in_mathzone }
+  ),
+
+  s({ trig = "mscr" },
+    fmta("\\mathscr{<>}", { i(1) }),
+    { condition = tex_utils.in_mathzone }
+  ),
 }

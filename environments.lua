@@ -13,6 +13,14 @@ return {
     ),
     { condition = line_begin }
   ),
+  s({ trig = "tikzcd", dscr = "Commutative diagram", snippetType = "autosnippet" },
+    fmta([[
+\begin{tikzcd}
+  <>
+\end{tikzcd}]], { i(1) }),
+    { condition = line_begin }
+  ),
+
   s({ trig = "fig", dscr = "LaTeX Figure environment" },
     fmta([[
 \begin{figure}[<>]
